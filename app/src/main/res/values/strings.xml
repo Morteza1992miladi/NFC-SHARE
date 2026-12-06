@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">هم‌رسان NFC</string>
+    <string name="hce_service_description">سرویس اشتراک‌گذاری سریع NFC</string>
+    <string name="hce_aid_group_description">پروتکل هم‌رسان NFC برای ارسال فایل و داده</string>
+    <string name="nav_send">ارسال</string>
+    <string name="nav_receive">دریافت</string>
+    <string name="nav_history">دریافتی‌ها</string>
+    <string name="nav_test">تست NFC</string>
+    <string name="cd_nfc_illustration">تصویر راهنمای تماس پشت دو گوشی برای انتقال NFC</string>
+    <string name="cd_media_thumbnail">پیش‌نمایش فایل رسانه‌ای</string>
+</resources>

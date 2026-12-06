@@ -1,0 +1,6 @@
+{
+  "name": "هم‌رسان NFC",
+  "description": "اشتراک‌گذاری سریع عکس، ویدیو، فیلم و متن از طریق NFC و هات‌اسپات محلی بین گوشی‌های اندروید",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
