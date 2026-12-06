@@ -20,11 +20,18 @@
 ```bash
 git init
 git add .
-git commit -m "Initial commit: NFC Share v1.0"
+git commit -m "Initial commit: NFC Share"
 git branch -M main
 git remote add origin https://github.com/<USERNAME>/<REPO_NAME>.git
 git push -u origin main
 ```
+
+### دانلود مستقیم فایل APK از گیت‌هاب (خودکار)
+ورک‌فلوی `.github/workflows/build-apk.yml` در پروژه قرار داده شده است. بلافاصله بعد از پوش کردن روی گیت‌هاب:
+۱. وارد تب **Actions** در مخزن گیت‌هاب خود شوید.
+۲. آخرین اجرای **Build Android APK** را باز کنید.
+۳. از بخش **Artifacts** فایل `nfc-share-apk` را دانلود و روی گوشی نصب کنید.
+> این ورک‌فلو به‌طور خودکار از `debug.keystore.base64` برای امضا استفاده می‌کند؛ بنابراین نسخه‌های بعدی (v2، v3 و...) بدون نیاز به پاک کردن نسخه قبلی روی گوشی آپدیت می‌شوند.
 
 ---
 
