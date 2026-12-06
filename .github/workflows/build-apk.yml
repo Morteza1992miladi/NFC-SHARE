@@ -19,19 +19,32 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Ensure Android SDK 36.1 and licenses are installed
+      - name: Install Android SDK 36.1 and accept licenses
         run: |
           SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT"
           SDKMANAGER=$(find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1 || true)
-          if [ -n "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" "platforms;android-36.1" "build-tools;36.0.0" "platform-tools"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found!" && exit 1
           fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "cmdline-tools;latest"
+          NEW_SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$NEW_SDKMANAGER" ]; then
+            SDKMANAGER="$NEW_SDKMANAGER"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platform-tools" "build-tools;36.0.0" "platforms;android-36.1" || \
+            "$SDKMANAGER" --channel=3 --install "platform-tools" "build-tools;36.0.0" "platforms;android-36.1"
+          ls -la "$SDK_ROOT/platforms"
 
       - name: Restore shared debug keystore for in-place updates
         run: |
           if [ -f debug.keystore.base64 ]; then
             base64 -d debug.keystore.base64 > debug.keystore
+            ls -la debug.keystore
+          else
+            echo "WARNING: debug.keystore.base64 not found!"
           fi
 
       - name: Grant execute permission for gradlew
@@ -41,18 +54,26 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleDebug --stacktrace --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" 2>&1 | tee gradle_build.log || {
+            echo "### Build Error Log" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 120 gradle_build.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
 
       - name: Run Unit Tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
-
-      - name: Upload test report on failure
-        if: failure()
-        uses: actions/upload-artifact@v6
-        with:
-          name: test-reports
-          path: app/build/reports/tests/testDebugUnitTest/
-          if-no-files-found: ignore
+        run: |
+          set -o pipefail
+          ./gradlew :app:testDebugUnitTest --stacktrace --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8" 2>&1 | tee gradle_test.log || {
+            echo "### Test Error Log" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 120 gradle_test.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v6
