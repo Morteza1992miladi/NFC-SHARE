@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Card
@@ -135,7 +135,7 @@ fun HistoryScreen(
                                     imageVector = when (item.kind) {
                                         MediaKind.VIDEO -> Icons.Rounded.Videocam
                                         MediaKind.TEXT -> Icons.Rounded.TextFields
-                                        else -> Icons.Rounded.InsertDriveFile
+                                        else -> Icons.AutoMirrored.Rounded.InsertDriveFile
                                     },
                                     contentDescription = item.fileName,
                                     tint = MaterialTheme.colorScheme.primary,

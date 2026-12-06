@@ -23,10 +23,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.InsertDriveFile
 import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Stop
@@ -432,7 +432,7 @@ private fun SelectedMediaRow(
                         Icon(
                             imageVector = when (item.kind) {
                                 MediaKind.VIDEO -> Icons.Rounded.Videocam
-                                else -> Icons.Rounded.InsertDriveFile
+                                else -> Icons.AutoMirrored.Rounded.InsertDriveFile
                             },
                             contentDescription = item.displayName,
                             tint = MaterialTheme.colorScheme.primary,

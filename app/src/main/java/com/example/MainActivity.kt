@@ -16,14 +16,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Send
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -125,8 +125,8 @@ fun NfcShareApp(
             NavDestinationItem(
                 route = AppRoutes.ROUTE_SEND,
                 labelRes = R.string.nav_send,
-                selectedIcon = Icons.Rounded.Send,
-                unselectedIcon = Icons.Outlined.Send,
+                selectedIcon = Icons.AutoMirrored.Rounded.Send,
+                unselectedIcon = Icons.AutoMirrored.Outlined.Send,
                 testTag = "nav_send_tab"
             ),
             NavDestinationItem(
